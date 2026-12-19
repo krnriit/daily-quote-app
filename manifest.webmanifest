@@ -1,0 +1,9 @@
+{
+  "name": "Daily Quote",
+  "short_name": "Daily Quote",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#1e3a8a"
+}

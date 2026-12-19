@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Daily Quote">
+<meta name="theme-color" content="#1e3a8a">
+<title>Daily Quote</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700&family=Mandali&family=Gurajada&family=Playfair+Display:ital@1&family=Lora:ital@1&family=Montserrat:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <h1>Daily Quote</h1>
+    <div id="banner" class="banner hidden"></div>
+    <p class="stats" id="stats"></p>
+    <button id="createBtn" class="primary big">Create today's quote</button>
+    <p id="msg" class="msg"></p>
+
+    <div id="preview" class="preview hidden">
+      <img id="previewImg" alt="Today's quote poster">
+      <div class="row">
+        <button id="saveBtn">Save</button>
+        <button id="shareBtn">Share</button>
+        <button id="nextBtn">Next design</button>
+      </div>
+      <p class="hint">On iPhone: after Save, open the picture and tap Share &gt; Save Image to put it in Photos.</p>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="view-photos" class="view">
+    <h2>Photos</h2>
+    <label class="field">Style for new photos
+      <select id="photoMode">
+        <option value="blend">Blend into background</option>
+        <option value="cutout">Cut out the person</option>
+        <option value="framed">Framed photo</option>
+      </select>
+    </label>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+    <p class="hint" id="photoStatus">Each photo is used once. Cut-out works offline after the first time (the first removal needs internet).</p>
+    <div id="photoList" class="list"></div>
+  </section>
+
+  <!-- QUOTES -->
+  <section id="view-quotes" class="view">
+    <h2>Quotes</h2>
+    <p class="hint">Type or paste quotes, one per line. Telugu and English can be mixed. Each quote is used once.</p>
+    <textarea id="quoteText" rows="6" placeholder="One quote per line"></textarea>
+    <div class="row">
+      <button id="addQuotes" class="primary">Add quotes</button>
+      <label class="fileBtn">Import .txt file<input type="file" id="quoteFile" accept=".txt,text/plain"></label>
+    </div>
+    <p class="hint" id="quoteStatus"></p>
+    <div id="quoteList" class="list"></div>
+  </section>
+
+  <!-- NAMES -->
+  <section id="view-names" class="view">
+    <h2>Names</h2>
+    <p class="hint">Names shown at the bottom of each poster. One per line.</p>
+    <textarea id="nameText" rows="4" placeholder="One name per line"></textarea>
+    <button id="addNames" class="primary">Add names</button>
+    <p class="hint" id="nameStatus"></p>
+    <div id="nameList" class="list"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
+    <h2>Settings</h2>
+    <label class="field">Reminder time (shows a banner in the app if today's quote is not made)
+      <input type="time" id="reminderTime" value="08:00">
+    </label>
+    <button id="resetUsed">Reset "already used" for all quotes, photos and names</button>
+    <button id="clearAll" class="danger">Delete everything</button>
+    <p class="hint" id="storageInfo"></p>
+  </section>
+
+</main>
+
+<nav>
+  <button data-view="home" class="active">Home</button>
+  <button data-view="photos">Photos</button>
+  <button data-view="quotes">Quotes</button>
+  <button data-view="names">Names</button>
+  <button data-view="settings">Settings</button>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
