@@ -42,13 +42,13 @@
     <h2>Photos</h2>
     <label class="field">Style for new photos
       <select id="photoMode">
-        <option value="blend">Blend into background</option>
-        <option value="cutout">Cut out the person</option>
         <option value="framed">Framed photo</option>
+        <option value="cutout">Cut out the person (needs internet the first time)</option>
       </select>
     </label>
     <input type="file" id="photoInput" accept="image/*" multiple>
-    <p class="hint" id="photoStatus">Each photo is used once. Cut-out works offline after the first time (the first removal needs internet).</p>
+    <p class="hint">Photos are placed top or bottom, left or right, with the name under them. Each photo is used once.</p>
+    <p class="hint" id="photoStatus"></p>
     <div id="photoList" class="list"></div>
   </section>
 
@@ -56,6 +56,9 @@
   <section id="view-quotes" class="view">
     <h2>Quotes</h2>
     <p class="hint">Type or paste quotes, one per line. Telugu and English can be mixed. Each quote is used once.</p>
+    <label class="field">Background for these quotes
+      <select id="quoteMood"></select>
+    </label>
     <textarea id="quoteText" rows="6" placeholder="One quote per line"></textarea>
     <div class="row">
       <button id="addQuotes" class="primary">Add quotes</button>
