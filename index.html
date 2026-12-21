@@ -8,12 +8,26 @@
 <meta name="apple-mobile-web-app-title" content="Daily Quote">
 <meta name="theme-color" content="#1e3a8a">
 <title>Daily Quote</title>
+<script type="importmap">
+{
+  "imports": {
+    "ndarray": "https://cdn.jsdelivr.net/npm/ndarray@1.0.19/+esm",
+    "zod": "https://cdn.jsdelivr.net/npm/zod@3.23.8/+esm",
+    "onnxruntime-web": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/esm/ort.min.js",
+    "onnxruntime-web/webgpu": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/esm/ort.webgpu.min.js"
+  }
+}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700&family=Mandali&family=Gurajada&family=Playfair+Display:ital@1&family=Lora:ital@1&family=Montserrat:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+  .row3 button { font-size: 15px; padding: 10px 6px; }
+</style>
 </head>
 <body>
 <main>
@@ -28,6 +42,37 @@
 
     <div id="preview" class="preview hidden">
       <img id="previewImg" alt="Today's quote poster">
+      <div id="layoutBar" class="layout hidden">
+        <p class="hint">Photo position</p>
+        <div class="row3">
+          <button data-pos="top-left">Top left</button>
+          <button data-pos="top-center">Top centre</button>
+          <button data-pos="top-right">Top right</button>
+        </div>
+        <div class="row3">
+          <button data-pos="bottom-left">Bottom left</button>
+          <button data-pos="bottom-center">Bottom centre</button>
+          <button data-pos="bottom-right">Bottom right</button>
+        </div>
+        <p class="hint">Name position</p>
+        <div class="row">
+          <button data-name="below">Below photo</button>
+          <button data-name="above">Above photo</button>
+        </div>
+        <p class="hint">Photo size: <span id="sizeLabel"></span></p>
+        <input type="range" id="sizeSlider" min="40" max="130" step="5" value="100" style="width:100%">
+        <p class="hint">Photo size and shape</p>
+        <div class="row3">
+          <button data-size="smaller">Smaller</button>
+          <button data-size="bigger">Bigger</button>
+          <button data-shape="rounded">Rounded</button>
+        </div>
+        <div class="row3">
+          <button data-shape="square">Square</button>
+          <button data-shape="circle">Circle</button>
+          <button id="cutoutBtn">Remove background (AI)</button>
+        </div>
+      </div>
       <div class="row">
         <button id="saveBtn">Save</button>
         <button id="shareBtn">Share</button>
@@ -59,6 +104,10 @@
     <label class="field">Background for these quotes
       <select id="quoteMood"></select>
     </label>
+    <div class="field">Or read quotes from a picture (JPG or PNG)
+      <input type="file" id="quoteImage" accept="image/*">
+    </div>
+    <p class="hint" id="ocrStatus"></p>
     <textarea id="quoteText" rows="6" placeholder="One quote per line"></textarea>
     <div class="row">
       <button id="addQuotes" class="primary">Add quotes</button>
@@ -83,6 +132,35 @@
     <h2>Settings</h2>
     <label class="field">Reminder time (shows a banner in the app if today's quote is not made)
       <input type="time" id="reminderTime" value="08:00">
+    </label>
+    <label class="field">Photo position on new posters
+      <select id="defaultPos">
+        <option value="random">Random (changes each poster)</option>
+        <option value="top-left">Top left</option>
+        <option value="top-right">Top right</option>
+        <option value="bottom-left">Bottom left</option>
+        <option value="bottom-right">Bottom right</option>
+      </select>
+    </label>
+    <label class="field">Name position
+      <select id="nameSpot">
+        <option value="below">Below photo</option>
+        <option value="above">Above photo</option>
+      </select>
+    </label>
+    <label class="field">Default photo shape
+      <select id="photoShape">
+        <option value="rounded">Rounded rectangle</option>
+        <option value="square">Square</option>
+        <option value="circle">Circle</option>
+      </select>
+    </label>
+    <label class="field">Default photo size
+      <select id="photoSize">
+        <option value="0.8">Small</option>
+        <option value="1">Medium</option>
+        <option value="1.2">Large</option>
+      </select>
     </label>
     <button id="resetUsed">Reset "already used" for all quotes, photos and names</button>
     <button id="clearAll" class="danger">Delete everything</button>

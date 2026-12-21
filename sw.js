@@ -16,6 +16,11 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Background-photo search results: always try the network first, so new photos appear
+  if (e.request.url.includes('commons.wikimedia.org/w/api.php')) {
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res && (res.ok || res.type === 'opaque')) {
